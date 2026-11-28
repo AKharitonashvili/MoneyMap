@@ -1,1 +1,26 @@
-MoneyMap project
+# MoneyMap
+
+MoneyMap is a personal finance analyzer that turns a bank statement into a clear monthly picture. The first release is planned around one supported statement format, transaction review, spending insights, recurring-charge candidates, and an emergency-fund savings plan.
+
+## Project status
+
+This repository is in its planning and foundation stage. See the [implementation plan](tasks/plan.md) and [task checklist](tasks/todo.md) for scope and progress. Synthetic sample statements will be clearly labeled in the demo; do not upload real financial documents to this project until a deployment with appropriate protections is available.
+
+## Git workflow
+
+- Use a ticket key in branch names, for example `feat/FIN-001-nx-workspace`.
+- Include the ticket key in PR titles, for example `[FIN-001] Initialize Nx workspace`.
+- Start commit messages with the ticket key, for example `FIN-001 Initialize workspace`.
+- Submit changes through pull requests. The planned repository rules require passing checks and CODEOWNER review before merge.
+- Production deployment is planned through a protected GitHub Environment named `prod`.
+
+The GitHub Project and issue tracker are being set up as part of FIN-000. Until then, `tasks/todo.md` is the local checklist.
+
+## Planned stack
+
+- Nx monorepo with Angular + Ionic for a responsive, installable web app.
+- NestJS API with PostgreSQL for imports, transactions, categories, and goals.
+- REST for statement uploads, import lifecycle, deletion, and exports; GraphQL for dashboard summaries and transaction filters.
+- GraphQL subscriptions over WebSockets for import progress updates.
+
+Local setup instructions will be added with the workspace foundation task (FIN-001).
