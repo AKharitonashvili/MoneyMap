@@ -1,6 +1,6 @@
 # MoneyMap Task List
 
-Tasks are ordered by dependency. This local checklist bootstraps the tracker; complete FIN-000 first, then create one GitHub issue per FIN task and use GitHub Projects as the authoritative day-to-day board. Use the FIN ticket key in branches (`feat/FIN-001-nx-workspace`), PR titles (`[FIN-001] Initialize Nx workspace`), and commits (`FIN-001 Initialize workspace`). Direct pushes to `main` are blocked; merging requires a PR, passing checks, and CODEOWNER approval. Production deploys use a protected GitHub Environment named `prod`.
+Tasks are ordered by dependency. This local checklist bootstraps the tracker; complete FIN-000 first, then create one GitHub issue per FIN task and use GitHub Projects as the authoritative day-to-day board. Use the FIN ticket key in branches (`feat/FIN-001-nx-workspace`), PR titles (`[FIN-001] Initialize Nx workspace`), and commits (`FIN-001 Initialize workspace`). `main` accepts changes through PRs with passing CI; the sole maintainer reviews and merges them. Use Rebase and merge only. Production deploys are manually approved through the protected GitHub Environment `prod`, with Prevent self-review disabled.
 
 ## Phase 1: Foundation
 
@@ -300,27 +300,28 @@ Tasks are ordered by dependency. This local checklist bootstraps the tracker; co
 
 **Estimated scope:** Medium
 
-### Task 16: Enforce CODEOWNER approval, required checks, and production deployment gates (FIN-016)
+### Task 16: Configure repository rules and production deployment gates (FIN-016)
 
-**Description:** Configure the repository so code reaches `main` through pull requests with passing CI and CODEOWNER approval, and production deploys run only through a protected GitHub Environment named `prod`.
+**Description:** Configure the single-maintainer repository so code reaches `main` through pull requests with passing CI and linear history, and production deploys run only through a protected GitHub Environment named `prod`.
 
 **Acceptance criteria:**
-- [ ] `main` disallows direct pushes and requires pull requests, successful CI and ticket-key checks, and CODEOWNER review; stale approvals are dismissed after new commits.
-- [ ] A `.github/CODEOWNERS` file assigns the repository to the user's GitHub identity, including ownership of the CODEOWNERS file itself.
-- [ ] Production deploy jobs target the protected `prod` environment, deploy only from the approved `main` branch, and use environment-scoped secrets.
-- [ ] Repository rules and environment protection are verified in GitHub. A user-authored PR requires approval from a second eligible reviewer because GitHub does not permit authors to approve their own PRs.
+- [ ] `main` disallows direct pushes and requires pull requests, successful CI, up-to-date branches, and linear history; GitHub allows Rebase and merge only.
+- [ ] CI runs on PRs to `main` and pushes to `main`, validating PR ticket titles, linting, and building both apps; add test checks when Nx test targets are introduced.
+- [ ] Staging deployment runs after successful CI on `main`; production deploy jobs target the protected `prod` environment, run manually from `main`, and use environment-scoped secrets and a separate production database.
+- [ ] GitHub Environment requires maintainer approval for `prod`, with Prevent self-review disabled so the sole maintainer can approve the deployment.
+- [ ] Repository rules and environment protection are applied and verified in GitHub; PR human-approval rules are not required for the sole maintainer.
 
-**Verification:** Confirm direct pushes to `main` are rejected; open a test PR and verify checks and CODEOWNER review gate merge; confirm a production job cannot run without `prod` environment approval.
+**Verification:** Confirm direct pushes to `main` are rejected; verify a PR is blocked until CI passes and its branch is current; confirm only Rebase and merge is available; confirm production deployment waits for `prod` approval and only accepts runs from `main`.
 
 **Dependencies:** Tasks 0, 12, 15
 
-**Files likely touched:** `.github/CODEOWNERS`, CI/deploy workflows, deployment configuration, repository rules/environment settings, workflow documentation.
+**Files likely touched:** GitHub Actions CI/deploy workflows, deployment configuration, repository rules/environment settings, workflow documentation.
 
 **Estimated scope:** Medium
 
 ## Checkpoint: Complete
 - [ ] All task acceptance criteria are met and documented.
 - [ ] A fresh clone can follow setup instructions and complete the synthetic sample demo.
-- [ ] An authorized maintainer has applied and verified required checks and `main` protection.
+- [ ] The maintainer has applied and verified required checks, rebase-only merging, linear history, and `main` protection.
 - [ ] Direct pushes to `main` are blocked, and production deployment is gated by the protected `prod` environment.
 - [ ] Public demo handles synthetic data by default and clearly explains upload retention before accepting real statements.

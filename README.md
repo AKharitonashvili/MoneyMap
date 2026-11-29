@@ -11,8 +11,10 @@ The first app shell now includes an import-first empty state and a clearly label
 - Use a ticket key in branch names, for example `feat/FIN-001-nx-workspace`.
 - Include the ticket key in PR titles, for example `[FIN-001] Initialize Nx workspace`.
 - Start commit messages with the ticket key, for example `FIN-001 Initialize workspace`.
-- Submit changes through pull requests. The planned repository rules require passing checks and CODEOWNER review before merge.
-- Production deployment is planned through a protected GitHub Environment named `prod`.
+- Submit changes through pull requests. The CI workflow validates the PR title, lints the workspace, and builds the web app and API. As the sole maintainer, review your own PR and merge it after required checks pass; GitHub cannot require you to approve your own PR.
+- Configure GitHub to allow **Rebase and merge** only and require linear history. Keep feature branches short-lived and rebase them onto the latest `main` before merging.
+- Merges to `main` are the staging release point. Production releases are manually started from `main` and gated by a protected GitHub Environment named `prod`; leave **Prevent self-review** off so the sole maintainer can approve the deployment.
+- GitHub repository rules and Environment protection must be enabled in repository settings; workflow files alone do not enforce them. See [Contributing](CONTRIBUTING.md#github-settings) for the setup checklist.
 
 The GitHub Project and issue tracker are being set up as part of FIN-000. Until then, `tasks/todo.md` is the local checklist.
 
