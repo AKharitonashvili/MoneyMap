@@ -14,8 +14,9 @@ Build a responsive Angular + Ionic personal finance app in an Nx monorepo, backe
 - Seed only clearly marked synthetic data and provide sample PDFs generated for the app's supported format. Never present sample results as the user's own imported data.
 - Create a public GitHub repository for the portfolio project and connect this local workspace to it before implementation work begins.
 - Use GitHub Projects as the execution tracker: create Backlog, Ready, In Progress, Review, and Done columns; create one issue per FIN task and keep dependencies and status current. `tasks/todo.md` is the bootstrap checklist until those issues exist; after migration, GitHub Issues/Projects are authoritative and `tasks/plan.md` remains the durable architecture and sequencing reference.
-- Protect `main` from direct pushes and require pull requests with passing CI and CODEOWNER approval. Treat `prod` as a protected GitHub Environment for production deployment, with deployment jobs limited to approved changes from `main` and secrets scoped to that environment. Apply and verify these controls in GitHub settings; workflow YAML alone is not proof that branch or environment protection is active.
-- Defer deployment provider choices and current free-tier limits until deployment work; verify those terms at that time.
+- Use short-lived FIN-keyed feature branches from `main`; require pull requests, passing CI, and linear history. Configure GitHub to allow Rebase and merge only and require branches to be up to date. Keep repository write access limited to the sole maintainer, who reviews and merges their own PRs; do not require PR approvals that the author cannot provide.
+- Run CI on pull requests and pushes to `main`. Deploy successful `main` changes to staging. Start production releases manually from `main` and gate them with the protected GitHub Environment `prod`; keep Prevent self-review disabled for the single-maintainer workflow. Use separate staging and production databases and environment-scoped secrets. Apply and verify repository/environment settings in GitHub; workflow YAML alone does not enforce them.
+- Use Cloudflare Pages for the web app, Render for the API, and Supabase for PostgreSQL as the initial deployment plan. Verify provider deployment steps, account identifiers, and current free-tier limits during FIN-015 before enabling deploy jobs.
 
 ## Dependency Map
 
@@ -59,12 +60,12 @@ Nx workspace and shared contracts → database schema and migrations → import 
 - [ ] Task 13: Document architecture, API, setup, and decisions (FIN-013)
 - [ ] Task 14: Polish accessibility, responsive layout, PWA, and demo path (FIN-014)
 - [ ] Task 15: Prepare deployment configuration and Android build artifact path (FIN-015)
-- [ ] Task 16: Enforce CODEOWNER approval, required checks, and production deployment gates (FIN-016)
+- [ ] Task 16: Configure repository rules and production deployment gates (FIN-016)
 
 ### Checkpoint: Complete
 - [ ] All task acceptance criteria are met and documented.
 - [ ] A fresh clone can follow setup instructions and complete the synthetic sample demo.
-- [ ] GitHub repository settings for required checks and protected `main` are reviewed with an authorized maintainer.
+- [ ] GitHub repository settings for required checks, rebase-only merges, linear history, and protected `main` are reviewed with the maintainer.
 - [ ] Direct pushes to `main` are blocked, and production deployment is gated by the protected `prod` environment.
 
 ## Risks and Mitigations
@@ -85,7 +86,7 @@ Nx workspace and shared contracts → database schema and migrations → import 
 - Should the demo persist uploads on local disk or object storage? Start with temporary local storage for development and define deletion semantics before deployment.
 - What currency and locale should the first release display? Keep calculations currency-neutral and use a configurable demo default until decided.
 - Does the public demo need a shared backend, or should it run as a local-only demo to avoid handling real user documents?
-- What is the user's GitHub username for the `CODEOWNERS` entry? GitHub does not let a pull request author approve their own PR, so a PR authored by the user needs a second eligible reviewer to satisfy required CODEOWNER approval.
+- Which real statement format should be supported after the synthetic format is complete?
 
 ## Task Details
 
@@ -363,21 +364,22 @@ Nx workspace and shared contracts → database schema and migrations → import 
 
 **Estimated scope:** Medium
 
-### Task 16: Enforce CODEOWNER approval, required checks, and production deployment gates (FIN-016)
+### Task 16: Configure repository rules and production deployment gates (FIN-016)
 
-**Description:** Configure the repository so code reaches `main` through pull requests with passing CI and CODEOWNER approval, and production deploys run only through a protected GitHub Environment named `prod`.
+**Description:** Configure the single-maintainer repository so code reaches `main` through pull requests with passing CI and linear history, and production deploys run only through a protected GitHub Environment named `prod`.
 
 **Acceptance criteria:**
-- [ ] `main` disallows direct pushes and requires pull requests, successful CI and ticket-key checks, and CODEOWNER review; stale approvals are dismissed after new commits.
-- [ ] A `.github/CODEOWNERS` file assigns the repository to the user's GitHub identity, including ownership of the CODEOWNERS file itself.
-- [ ] Production deploy jobs target the protected `prod` environment, deploy only from the approved `main` branch, and use environment-scoped secrets.
-- [ ] Repository rules and environment protection are verified in GitHub. A user-authored PR requires approval from a second eligible reviewer because GitHub does not permit authors to approve their own PRs.
+- [ ] `main` disallows direct pushes and requires pull requests, successful CI, up-to-date branches, and linear history; GitHub allows Rebase and merge only.
+- [ ] CI runs on PRs to `main` and pushes to `main`, validating PR ticket titles, linting, and building both apps; add test checks when Nx test targets are introduced.
+- [ ] Staging deployment runs after successful CI on `main`; production deploy jobs target the protected `prod` environment, run manually from `main`, and use environment-scoped secrets and a separate production database.
+- [ ] GitHub Environment requires maintainer approval for `prod`, with Prevent self-review disabled so the sole maintainer can approve the deployment.
+- [ ] Repository rules and environment protection are applied and verified in GitHub; PR human-approval rules are not required for the sole maintainer.
 
-**Verification:** Confirm direct pushes to `main` are rejected; open a test PR and verify checks and CODEOWNER review gate merge; confirm a production job cannot run without `prod` environment approval.
+**Verification:** Confirm direct pushes to `main` are rejected; verify a PR is blocked until CI passes and its branch is current; confirm only Rebase and merge is available; confirm production deployment waits for `prod` approval and only accepts runs from `main`.
 
 **Dependencies:** Tasks 0, 12, 15
 
-**Files likely touched:** `.github/CODEOWNERS`, CI/deploy workflows, deployment configuration, repository rules/environment settings, workflow documentation.
+**Files likely touched:** GitHub Actions CI/deploy workflows, deployment configuration, repository rules/environment settings, workflow documentation.
 
 **Estimated scope:** Medium
 
