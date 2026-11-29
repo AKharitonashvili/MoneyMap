@@ -62,9 +62,9 @@ Tasks are ordered by dependency. This local checklist bootstraps the tracker; co
 **Description:** Build the navigation and empty states that orient a first-time visitor and allow starting with a clearly labeled sample statement.
 
 **Acceptance criteria:**
-- [ ] Responsive dashboard shell shows the import-first empty state without fabricated personal totals.
-- [ ] A sample PDF is visibly labeled synthetic and can be selected from the app.
-- [ ] Keyboard focus and accessible names cover the primary navigation and sample action.
+- [x] Responsive dashboard shell shows the import-first empty state without fabricated personal totals.
+- [x] A sample PDF is visibly labeled synthetic and can be selected from the app.
+- [x] Keyboard focus and accessible names cover the primary navigation and sample action.
 
 **Verification:** Run app checks/build and manually inspect narrow and wide layouts plus the empty and sample selection states.
 
@@ -77,7 +77,7 @@ Tasks are ordered by dependency. This local checklist bootstraps the tracker; co
 ## Checkpoint: Foundation
 - [ ] Public repository is connected to the local workspace and GitHub Project/issues are the active tracker.
 - [ ] Workspace apps start locally and the schema migrates against a local PostgreSQL instance.
-- [ ] The landing screen clearly identifies synthetic sample statements.
+- [x] The landing screen clearly identifies synthetic sample statements.
 - [ ] Review with the project owner before proceeding to import implementation.
 
 ## Phase 2: First working finance path

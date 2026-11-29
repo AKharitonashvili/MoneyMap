@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 
 @Component({
@@ -7,4 +7,6 @@ import { IonContent } from '@ionic/angular';
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class Home {}
+export class Home {
+  readonly sampleSelected = signal(false);
+}
