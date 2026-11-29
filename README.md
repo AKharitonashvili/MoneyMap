@@ -25,7 +25,7 @@ The GitHub Project and issue tracker are being set up as part of FIN-000. Until 
 
 ## Local development
 
-Requirements: Node.js 20.19+ on 20.x, 22.12+ on 22.x, or 24.x, and npm. The API and web app are managed by Nx.
+Requirements: Node.js 20.19+ on 20.x, 22.12+ on 22.x, or 24.x, npm, and PostgreSQL for local persistence work. The API and web app are managed by Nx.
 
 ```powershell
 npm ci
@@ -39,6 +39,6 @@ npm run start:api
 npm run start:web
 ```
 
-The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies `/api` requests to the local API. `PORT` is read from `.env`; PostgreSQL connection settings are documented in `.env.example` and will be used when persistence is added in FIN-002.
+The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies `/api` requests to the local API. `PORT` and `DATABASE_URL` are read from `.env`. To create the local schema and load clearly synthetic development data, follow [the database setup instructions](apps/api/src/database/README.md).
 
 Build both apps with `npm run build:web` and `npm run build:api`. Run `npm run lint` for the configured ESLint targets.
