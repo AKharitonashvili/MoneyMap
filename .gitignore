@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out-tsc/
+coverage/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+
+# Angular and Nx generated state
+.angular/
+.nx/installation/
+.nx/cache/
+.nx/workspace-data/
+.nx/self-healing/
+.nx/migrate-runs/
+.nx/polygraph/
+
+# Local editor and operating-system files
+.claude/worktrees/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

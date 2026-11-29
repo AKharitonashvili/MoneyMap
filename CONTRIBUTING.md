@@ -31,3 +31,7 @@ FIN-001 Initialize Nx workspace
 ## Production
 
 Production releases are planned through the protected GitHub Environment `prod`. Deploy only reviewed changes from `main`; do not put production credentials in repository files or ordinary CI variables.
+
+## Local development
+
+Use Node.js 20.19+ on 20.x, 22.12+ on 22.x, or 24.x with npm. Run `npm ci`, copy `.env.example` to `.env`, and run `npm run start:api` and `npm run start:web` in separate terminals. See the README for build commands and service URLs.

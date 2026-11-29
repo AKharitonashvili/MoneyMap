@@ -23,4 +23,22 @@ The GitHub Project and issue tracker are being set up as part of FIN-000. Until 
 - REST for statement uploads, import lifecycle, deletion, and exports; GraphQL for dashboard summaries and transaction filters.
 - GraphQL subscriptions over WebSockets for import progress updates.
 
-Local setup instructions will be added with the workspace foundation task (FIN-001).
+## Local development
+
+Requirements: Node.js 20.19+ on 20.x, 22.12+ on 22.x, or 24.x, and npm. The API and web app are managed by Nx.
+
+```powershell
+npm ci
+Copy-Item .env.example .env
+```
+
+Run these commands in separate terminals:
+
+```powershell
+npm run start:api
+npm run start:web
+```
+
+The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies `/api` requests to the local API. `PORT` is read from `.env`; PostgreSQL connection settings are documented in `.env.example` and will be used when persistence is added in FIN-002.
+
+Build both apps with `npm run build:web` and `npm run build:api`. Run `npm run lint` for the configured ESLint targets.
