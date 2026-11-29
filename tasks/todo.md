@@ -28,11 +28,11 @@ Tasks are ordered by dependency. This local checklist bootstraps the tracker; co
 **Description:** Create the monorepo baseline with an Angular/Ionic responsive app, NestJS API, shared TypeScript contracts, local development commands, and environment examples.
 
 **Acceptance criteria:**
-- [ ] Nx serves the web app and API from documented commands.
-- [ ] Shared contracts are imported by both app and API without circular dependencies.
-- [ ] Local configuration documents PostgreSQL connection settings without committing secrets.
+- [x] Nx serves the web app and API from documented commands.
+- [x] Shared contracts are imported by both app and API without circular dependencies.
+- [x] Local configuration documents PostgreSQL connection settings without committing secrets.
 
-**Verification:** Run focused workspace checks, then the app/API build and start commands; confirm both health/landing routes respond locally.
+**Verification:** Nx lint and production builds pass for the web app and API. The API health endpoint returns its shared response type, and the web landing route serves the MoneyMap page locally.
 
 **Dependencies:** Task 0
 

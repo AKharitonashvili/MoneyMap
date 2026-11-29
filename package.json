@@ -1,0 +1,73 @@
+{
+  "name": "moneymap",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || ^24.0.0"
+  },
+  "description": "MoneyMap is a personal finance analyzer that turns a bank statement into a clear monthly picture. The first release is planned around one supported statement format, transaction review, spending insights, recurring-charge candidates, and an emergency-fund savings plan.",
+  "scripts": {
+    "start:web": "nx serve web",
+    "start:api": "nx serve api",
+    "build:web": "nx build web",
+    "build:api": "nx build api",
+    "lint": "nx run-many -t lint --all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AKharitonashvili/MoneyMap.git"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AKharitonashvili/MoneyMap/issues"
+  },
+  "homepage": "https://github.com/AKharitonashvili/MoneyMap#readme",
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^21.2.26",
+    "@angular-devkit/core": "^21.2.26",
+    "@angular-devkit/schematics": "^21.2.26",
+    "@angular/build": "^21.2.26",
+    "@angular/compiler-cli": "^21.2.26",
+    "@eslint/js": "^9.39.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@nx/angular": "^24.1.0",
+    "@nx/eslint": "^24.1.0",
+    "@nx/eslint-plugin": "^24.1.0",
+    "@nx/js": "^24.1.0",
+    "@nx/nest": "^24.1.0",
+    "@nx/node": "^24.1.0",
+    "@nx/web": "24.1.0",
+    "@nx/webpack": "^24.1.0",
+    "@schematics/angular": "^21.2.26",
+    "@swc/helpers": "~0.5.18",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.0.0",
+    "nx": "^24.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "webpack": "~5.110.0",
+    "webpack-cli": "^7.0.0",
+    "webpack-dev-server": "^5.2.1"
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.26",
+    "@angular/compiler": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/forms": "^21.2.26",
+    "@angular/platform-browser": "^21.2.26",
+    "@angular/router": "^21.2.26",
+    "@ionic/angular": "^9.0.14",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "^0.15.1"
+  }
+}
