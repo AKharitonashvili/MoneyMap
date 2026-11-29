@@ -45,9 +45,9 @@ Tasks are ordered by dependency. This local checklist bootstraps the tracker; co
 **Description:** Add persisted statement imports, transactions, categories, review state, and one emergency-fund goal, with migrations and development seed support.
 
 **Acceptance criteria:**
-- [ ] Schema records import lifecycle, source filename, safe fingerprint, transaction date/description/amount/currency/category, and review state.
-- [ ] Monetary values use integer minor units and database relationships support deleting an import and its transactions.
-- [ ] Migrations and seed setup work against local PostgreSQL; seeded records are marked synthetic.
+- [x] Schema records import lifecycle, source filename, safe fingerprint, transaction date/description/amount/currency/category, and review state.
+- [x] Monetary values use integer minor units and database relationships support deleting an import and its transactions.
+- [ ] Apply the migration and synthetic seed against local PostgreSQL; verify seeded records and cascading import deletion.
 
 **Verification:** Apply migrations to a clean local database, run repository data-layer checks, and inspect seeded synthetic records.
 
