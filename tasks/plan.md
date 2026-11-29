@@ -147,9 +147,9 @@ Nx workspace and shared contracts → database schema and migrations → import 
 **Description:** Build the navigation and empty states that orient a first-time visitor and allow starting with a clearly labeled sample statement.
 
 **Acceptance criteria:**
-- [ ] Responsive dashboard shell shows the import-first empty state without fabricated personal totals.
-- [ ] A sample PDF is visibly labeled synthetic and can be selected from the app.
-- [ ] Keyboard focus and accessible names cover the primary navigation and sample action.
+- [x] Responsive dashboard shell shows the import-first empty state without fabricated personal totals.
+- [x] A sample PDF is visibly labeled synthetic and can be selected from the app.
+- [x] Keyboard focus and accessible names cover the primary navigation and sample action.
 
 **Verification:** Run app checks/build and manually inspect narrow and wide layouts plus the empty and sample selection states.
 

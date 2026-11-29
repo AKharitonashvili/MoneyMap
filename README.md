@@ -4,7 +4,7 @@ MoneyMap is a personal finance analyzer that turns a bank statement into a clear
 
 ## Project status
 
-This repository is in its planning and foundation stage. See the [implementation plan](tasks/plan.md) and [task checklist](tasks/todo.md) for scope and progress. Synthetic sample statements will be clearly labeled in the demo; do not upload real financial documents to this project until a deployment with appropriate protections is available.
+The first app shell now includes an import-first empty state and a clearly labeled synthetic statement to explore. Sample selection is a UI preview; statement processing is the next milestone. See the [implementation plan](tasks/plan.md) and [task checklist](tasks/todo.md) for scope and progress. Do not upload real financial documents to this project until a deployment with appropriate protections is available.
 
 ## Git workflow
 
