@@ -43,4 +43,4 @@ npm run start:web
 
 The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies `/api` requests to the local API. `PORT` and `DATABASE_URL` are read from `.env`. To create the local schema and load clearly synthetic development data, follow [the database setup instructions](apps/api/src/database/README.md).
 
-Build both apps with `npm run build:web` and `npm run build:api`. Run `npm run lint` for the configured ESLint targets.
+Build both apps with `npm run build:web` and `npm run build:api`. Run `npm run lint` for the configured ESLint targets. The CI workflow runs these same lint and build commands for pull requests to `main` and pushes to `main`.
