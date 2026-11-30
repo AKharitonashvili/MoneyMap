@@ -21,7 +21,7 @@
 
       <div class="sidebar-note">
         <span class="privacy-mark" aria-hidden="true">✳</span>
-        <p>Your money stays yours.<br />This demo uses sample data only.</p>
+        <p>Use synthetic data in this demo.<br />Do not upload real bank statements.</p>
       </div>
     </aside>
 
@@ -83,12 +83,21 @@
             </div>
             <p>A made-up statement from the fictional Cedar Grove Credit Union. Safe to open and explore.</p>
             <div class="sample-actions">
-              <button class="select-button" type="button" [attr.aria-pressed]="sampleSelected()" (click)="sampleSelected.set(!sampleSelected())">
-                @if (sampleSelected()) { <span aria-hidden="true">✓</span> Sample selected } @else { Select sample statement <span aria-hidden="true">→</span> }
+              <button class="select-button" type="button" [disabled]="isImporting()" (click)="importSample()">
+                @if (isImporting()) { Import in progress… } @else { Import synthetic sample }
               </button>
+              <input id="statement-file" class="visually-hidden" type="file" accept="application/pdf,.pdf" [disabled]="isImporting()" (change)="uploadSelectedFile($event)" />
+              <label class="upload-button" for="statement-file" [attr.aria-disabled]="isImporting()">Upload a PDF</label>
               <a class="download-link" href="/samples/moneymap-synthetic-statement.pdf" download>Download PDF</a>
             </div>
-            <p class="selection-status" aria-live="polite">@if (sampleSelected()) { Sample selected. Statement processing will be available in the next milestone. }</p>
+            <p class="upload-note">PDF up to 5 MB. Files are stored until deleted; use synthetic data in this demo.</p>
+            <div class="import-feedback" aria-live="polite">
+              @if (uploadPending()) { <p class="selection-status">Uploading statement…</p> }
+              @if (importStatus(); as status) {
+                @if (!uploadPending()) { <p class="selection-status"><strong>{{ statusMessage() }}</strong> <span>{{ status.fileName }}</span></p> }
+              }
+              @if (importError()) { <p class="import-error" role="alert">{{ importError() }}</p> }
+            </div>
           </div>
         </article>
       </section>
