@@ -41,6 +41,6 @@ npm run start:api
 npm run start:web
 ```
 
-The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies `/api` requests to the local API. `PORT` and `DATABASE_URL` are read from `.env`. To create the local schema and load clearly synthetic development data, follow [the database setup instructions](apps/api/src/database/README.md).
+The web app is served at `http://localhost:4200`; the API health endpoint is `http://localhost:3000/api/health`. The web app proxies REST and GraphQL WebSocket requests to the local API. `PORT`, `DATABASE_URL`, and optional `DATABASE_SSL` settings are read from `.env`. Apply the migrations before importing a statement; see [the database setup instructions](apps/api/src/database/README.md). Use synthetic PDFs in this demo. Uploaded files are stored in the database until the import is deleted.
 
 Build both apps with `npm run build:web` and `npm run build:api`. Run `npm run lint` for the configured ESLint targets. The CI workflow runs these same lint and build commands for pull requests to `main` and pushes to `main`.
